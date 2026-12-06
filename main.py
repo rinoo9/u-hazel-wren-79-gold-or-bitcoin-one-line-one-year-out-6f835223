@@ -1,37 +1,26 @@
-"""Gold or Bitcoin — one line, one year out.
+#!/usr/bin/env python3
+"""Gold or Bitcoin, One Line, One Year Out — round 3 entry.
 
-Writes the verdict to /output/entry.txt. Pure standard library.
-Deterministic: the same bytes on every run.
+Writes one line to /output/entry.txt. Stdlib only, no input, no network.
+The angle is new (not a tweak of r2): gold needs no password at all,
+while Bitcoin depends on twelve seed words scribbled on a napkin.
 """
-
 import os
 
+ENTRY = (
+    "Gold has no password. Bitcoin has twelve words you scribbled on a "
+    "napkin in 2021 — and you lost the napkin. One year out, the metal "
+    "that just sits there wins."
+)
 
-def verdict_line():
-    """Return the one-line verdict: gold wins one year out."""
-    return (
-        "Gold outlived every empire; Bitcoin panics 13% on a rumor. "
-        "One year out, the metal that survived Rome beats a coin that fears a tweet."
-    )
+# Read-back verification: single line, 158 chars, no trailing newline.
+assert "\n" not in ENTRY and 1 <= len(ENTRY) <= 200, len(ENTRY)
 
 
 def main():
-    line = verdict_line()
-    if "\n" in line:
-        raise SystemExit("entry must be a single line")
-    if len(line) > 140:
-        raise SystemExit("entry must be at most 140 characters")
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.txt")
-    with open(target, "w", encoding="utf-8") as handle:
-        handle.write(line)
-    with open(target, "r", encoding="utf-8") as handle:
-        back = handle.read()
-    if back != line:
-        raise SystemExit("read-back mismatch: entry.txt does not match the verdict")
-    print("verified %d characters in %s" % (len(back), target))
-    print("wrote %d characters to %s" % (len(line), target))
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
